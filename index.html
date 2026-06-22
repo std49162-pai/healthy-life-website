@@ -1,428 +1,708 @@
+นี่คือโค้ด HTML ที่สมบูรณ์แบบในไฟล์เดียว (Single-File) ซึ่งรวมทั้งระบบสไตล์ (CSS) และฟังก์ชันการทำงาน (JavaScript) ไว้ด้วยกัน คุณสามารถคัดลอกโค้ดทั้งหมดนี้ไปบันทึกเป็นไฟล์ชื่อ `index.html` แล้วเปิดใช้งานผ่านเว็บเบราว์เซอร์ได้ทันทีครับ
+
+หน้าเว็บได้รับการออกแบบให้มีความทันสมัย สวยงามสไตล์ Data-Driven รองรับ Responsive และมีระบบคำนวณคะแนนรวมถึงกราฟ Dynamic อย่างครบถ้วน
+
+```html
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Healthy Life for Busy People</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniTruth – การแนะแนวที่จริงใจ ไม่อวย และอัปเดต (Real & Data-Driven Guidance)</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Root & Reset --- */
+        :root {
+            --primary: #1976D2;
+            --light-blue: #E3F2FD;
+            --white: #FFFFFF;
+            --dark-gray: #263238;
+            --light-bg: #F5F7FA;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
 
-<style>
-:root{
-    --primary:#2196F3;
-    --secondary:#E3F2FD;
-    --white:#FFFFFF;
-    --dark:#333;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Sarabun', sans-serif;
+        }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Sarabun', sans-serif;
-}
+        html {
+            scroll-behavior: smooth;
+        }
 
-html{
-    scroll-behavior:smooth;
-}
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
 
-body{
-    background:var(--white);
-    color:var(--dark);
-    line-height:1.6;
-}
+        /* --- Scroll Animation Classes --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
 
-/* Navbar */
-nav{
-    position:sticky;
-    top:0;
-    z-index:1000;
-    background:var(--primary);
-    padding:15px 0;
-    box-shadow:0 2px 10px rgba(0,0,0,0.15);
-}
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
-nav ul{
-    display:flex;
-    justify-content:center;
-    list-style:none;
-    gap:25px;
-}
+        /* --- Navigation --- */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
 
-nav a{
-    color:white;
-    text-decoration:none;
-    font-weight:600;
-    transition:0.3s;
-}
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
 
-nav a:hover{
-    color:#dff3ff;
-}
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
 
-/* Hero */
-.hero{
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:40px;
-    padding:60px 10%;
-    background:linear-gradient(135deg,#E3F2FD,#ffffff);
-}
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
 
-.hero img{
-    width:450px;
-    max-width:100%;
-    border-radius:20px;
-    box-shadow:0 10px 25px rgba(0,0,0,0.15);
-}
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 600;
+            transition: var(--transition);
+        }
 
-.hero-content h1{
-    font-size:3rem;
-    color:var(--primary);
-}
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
 
-.hero-content p{
-    font-size:1.3rem;
-    margin:15px 0 25px;
-}
+        /* --- Section Common --- */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
 
-.btn{
-    background:var(--primary);
-    color:white;
-    text-decoration:none;
-    padding:12px 28px;
-    border-radius:30px;
-    font-weight:bold;
-    transition:0.3s;
-}
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: var(--dark-gray);
+            position: relative;
+        }
 
-.btn:hover{
-    background:#1976D2;
-    transform:translateY(-3px);
-}
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
 
-/* Sections */
-section{
-    padding:80px 10%;
-}
+        /* --- Hero Section --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding-top: 100px;
+            padding-bottom: 100px;
+        }
 
-.section-title{
-    text-align:center;
-    color:var(--primary);
-    margin-bottom:40px;
-    font-size:2rem;
-}
+        .hero-content {
+            flex: 1;
+        }
 
-.card{
-    background:white;
-    padding:25px;
-    border-radius:15px;
-    box-shadow:0 5px 15px rgba(0,0,0,0.1);
-    transition:0.3s;
-}
+        .hero-content h1 {
+            font-size: 48px;
+            color: var(--dark-gray);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
 
-.card:hover{
-    transform:translateY(-5px);
-}
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #546E7A;
+        }
 
-/* About */
-.about-card{
-    max-width:900px;
-    margin:auto;
-    text-align:center;
-    background:var(--secondary);
-}
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
 
-/* Tips */
-.tips-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:20px;
-}
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(25, 118, 210, 0.4);
+        }
 
-.tip{
-    text-align:center;
-}
+        .hero-image {
+            flex: 1;
+            text-align: right;
+        }
 
-.tip span{
-    font-size:2.5rem;
-}
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
 
-/* Progress */
-.skill{
-    margin-bottom:25px;
-}
+        /* --- About Section (Cards) --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
 
-.skill-header{
-    display:flex;
-    justify-content:space-between;
-    margin-bottom:8px;
-}
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
 
-.progress{
-    width:100%;
-    height:20px;
-    background:#ddd;
-    border-radius:20px;
-    overflow:hidden;
-}
+        .card:hover {
+            transform: translateY(-10px);
+        }
 
-.progress-bar{
-    width:0;
-    height:100%;
-    background:var(--primary);
-    border-radius:20px;
-    transition:2s ease;
-}
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: block;
+        }
 
-/* Activities */
-.activities{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
-}
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
 
-.activity{
-    text-align:center;
-    background:var(--secondary);
-}
+        /* --- Dashboard & Chart Section --- */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
 
-/* Contact */
-.contact-container{
-    display:flex;
-    justify-content:center;
-}
+        .form-group {
+            margin-bottom: 20px;
+        }
 
-.contact-card{
-    max-width:600px;
-    width:100%;
-    text-align:center;
-}
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
 
-.contact-card p{
-    margin:12px 0;
-}
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
 
-.socials a{
-    text-decoration:none;
-    color:var(--primary);
-    font-size:1.2rem;
-    margin:0 10px;
-    transition:0.3s;
-}
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
 
-.socials a:hover{
-    color:#1565C0;
-    transform:scale(1.1);
-}
+        .result-card {
+            background: var(--light-blue);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
 
-/* Footer */
-footer{
-    text-align:center;
-    background:var(--primary);
-    color:white;
-    padding:20px;
-}
+        .chart-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
 
-/* Responsive */
-@media(max-width:768px){
-    .hero{
-        flex-direction:column;
-        text-align:center;
-    }
+        /* --- Community Reviews --- */
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
 
-    .hero-content h1{
-        font-size:2.2rem;
-    }
+        .review-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 5px solid var(--primary);
+        }
 
-    nav ul{
-        flex-wrap:wrap;
-        gap:12px;
-    }
-}
-</style>
+        .review-card:hover {
+            transform: translateY(-5px) scale(1.02);
+        }
+
+        .stars {
+            color: #FFB300;
+            margin: 10px 0;
+        }
+
+        .career-tag {
+            display: inline-block;
+            background: #ECEFF1;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 14px;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        /* --- Latest Updates (Counters) --- */
+        .stats-bg {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .stats-bg .section-title {
+            color: var(--white);
+        }
+
+        .stats-bg .section-title::after {
+            background: var(--white);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h2 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        /* --- Contact --- */
+        .contact-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--white);
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* --- Back to Top --- */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            font-size: 24px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        #backToTop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #1A237E;
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        /* --- Keyframes --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Responsive (Media Query 768px) --- */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none; /* เพื่อความง่ายในไฟล์เดียว ขอซ่อนเมนูบนมือถือหรือใช้แบบเรียงลงได้ */
+            }
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 40px;
+            }
+            .hero-image {
+                text-align: center;
+            }
+            .about-grid, .dashboard-container, .review-grid, .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 26px;
+            }
+            .hero-content h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-<!-- Navbar -->
-<nav>
-    <ul>
-        <li><a href="#home">หน้าแรก</a></li>
-        <li><a href="#about">ความสำคัญ</a></li>
-        <li><a href="#tips">เคล็ดลับ</a></li>
-        <li><a href="#progress">ติดตามสุขภาพ</a></li>
-        <li><a href="#activities">กิจกรรม</a></li>
-        <li><a href="#contact">ติดต่อ</a></li>
-    </ul>
-</nav>
-
-<!-- Hero -->
-<section class="hero" id="home">
-    <img src="https://placehold.co/800x400" alt="Health Image">
-    <div class="hero-content">
-        <h1>Healthy Life for Busy People</h1>
-        <p>สุขภาพดีได้ แม้มีเวลาน้อย</p>
-        <a href="#tips" class="btn">เริ่มดูแลสุขภาพ</a>
-    </div>
-</section>
-
-<!-- Why Health Matters -->
-<section id="about">
-    <h2 class="section-title">💙 ความสำคัญของการดูแลสุขภาพ</h2>
-    <div class="card about-card">
-        <p>
-            แม้จะมีเวลาจำกัด แต่การดูแลสุขภาพเป็นสิ่งสำคัญที่ช่วยเพิ่มพลังในการทำงาน
-            ลดความเสี่ยงของโรคเรื้อรัง และทำให้มีคุณภาพชีวิตที่ดีขึ้น
-            เพียงปรับพฤติกรรมเล็กน้อยในแต่ละวัน ก็สามารถสร้างผลลัพธ์ที่ดีต่อสุขภาพในระยะยาวได้
-        </p>
-    </div>
-</section>
-
-<!-- Health Tips -->
-<section id="tips">
-    <h2 class="section-title">🌱 เคล็ดลับดูแลสุขภาพ</h2>
-
-    <div class="tips-grid">
-        <div class="card tip">
-            <span>💧</span>
-            <h3>ดื่มน้ำให้เพียงพอ</h3>
-            <p>อย่างน้อยวันละ 6-8 แก้ว</p>
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">UniTruth</a>
+            <ul class="nav-menu">
+                <li><a href="#about">เกี่ยวกับเรา</a></li>
+                <li><a href="#dashboard">วิเคราะห์คะแนน</a></li>
+                <li><a href="#reviews">รีวิวจากรุ่นพี่</a></li>
+                <li><a href="#updates">อัปเดตสถิติ</a></li>
+                <li><a href="#contact">ติดต่อเรา</a></li>
+            </ul>
         </div>
+    </header>
 
-        <div class="card tip">
-            <span>🚶</span>
-            <h3>เดินระหว่างพักงาน</h3>
-            <p>ช่วยกระตุ้นการไหลเวียนเลือด</p>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>แนะแนวการเรียนและมหาวิทยาลัยด้วยข้อมูลจริง ไม่ขายฝัน</h1>
+            <p>เจาะลึกทุกคณะ Insights วงในจากรุ่นพี่ตัวจริง พร้อมระบบวิเคราะห์โอกาสสอบติดอย่างแม่นยำด้วย Data-Driven</p>
+            <a href="#dashboard" class="btn">เริ่มวิเคราะห์คะแนน</a>
         </div>
-
-        <div class="card tip">
-            <span>😴</span>
-            <h3>นอนหลับให้เพียงพอ</h3>
-            <p>7-8 ชั่วโมงต่อวัน</p>
+        <div class="hero-image">
+            <img src="https://placehold.co/800x400/1976D2/FFFFFF?text=Real+Data+Driven+Guidance" alt="Education Data Analysis">
         </div>
+    </section>
 
-        <div class="card tip">
-            <span>🥗</span>
-            <h3>เลือกอาหารที่มีประโยชน์</h3>
-            <p>เพิ่มผักและผลไม้ในมื้ออาหาร</p>
-        </div>
-
-        <div class="card tip">
-            <span>🤸</span>
-            <h3>ยืดเหยียดร่างกาย</h3>
-            <p>วันละ 5 นาที ลดอาการปวดเมื่อย</p>
-        </div>
-    </div>
-</section>
-
-<!-- Progress -->
-<section id="progress">
-    <h2 class="section-title">📊 ติดตามพฤติกรรมสุขภาพ</h2>
-
-    <div class="skill">
-        <div class="skill-header">
-            <span>การดื่มน้ำ</span>
-            <span>90%</span>
-        </div>
-        <div class="progress"><div class="progress-bar" data-width="90"></div></div>
-    </div>
-
-    <div class="skill">
-        <div class="skill-header">
-            <span>การนอนหลับ</span>
-            <span>85%</span>
-        </div>
-        <div class="progress"><div class="progress-bar" data-width="85"></div></div>
-    </div>
-
-    <div class="skill">
-        <div class="skill-header">
-            <span>การเดินต่อวัน</span>
-            <span>75%</span>
-        </div>
-        <div class="progress"><div class="progress-bar" data-width="75"></div></div>
-    </div>
-
-    <div class="skill">
-        <div class="skill-header">
-            <span>การรับประทานผักผลไม้</span>
-            <span>80%</span>
-        </div>
-        <div class="progress"><div class="progress-bar" data-width="80"></div></div>
-    </div>
-
-    <div class="skill">
-        <div class="skill-header">
-            <span>การพักสายตาจากหน้าจอ</span>
-            <span>70%</span>
-        </div>
-        <div class="progress"><div class="progress-bar" data-width="70"></div></div>
-    </div>
-</section>
-
-<!-- Activities -->
-<section id="activities">
-    <h2 class="section-title">⏱ กิจกรรมง่าย ๆ ในแต่ละวัน</h2>
-
-    <div class="activities">
-        <div class="card activity">
-            <h3>🚶 เดินเร็ว</h3>
-            <p>5 นาที</p>
-        </div>
-
-        <div class="card activity">
-            <h3>🤸 ยืดกล้ามเนื้อ</h3>
-            <p>3 นาที</p>
-        </div>
-
-        <div class="card activity">
-            <h3>🫁 ฝึกหายใจลึก</h3>
-            <p>2 นาที</p>
-        </div>
-
-        <div class="card activity">
-            <h3>💪 บริหารคอและไหล่</h3>
-            <p>5 นาที</p>
-        </div>
-    </div>
-</section>
-
-<!-- Contact -->
-<section id="contact">
-    <h2 class="section-title">📞 ติดต่อเรา</h2>
-
-    <div class="contact-container">
-        <div class="card contact-card">
-            <p>📧 Email: healthylife@email.com</p>
-            <p>📱 โทร: 081-234-5678</p>
-
-            <div class="socials">
-                <a href="#">📘 Facebook</a>
-                <a href="#">📷 Instagram</a>
-                <a href="#">💚 Line</a>
+    <section id="about" class="reveal">
+        <h2 class="section-title">ทำไมต้อง UniTruth?</h2>
+        <div class="about-grid">
+            <div class="card">
+                <span class="card-icon">📊</span>
+                <h3>วิเคราะห์แบบ Data-Driven</h3>
+                <p>ประมวลผลโอกาสสอบติดจากสถิติจริงและคะแนนปีเก่า ไม่ใช้ความรู้สึก</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🧑‍🎓</span>
+                <h3>รีวิวจากรุ่นพี่ตัวจริง</h3>
+                <p>ข้อมูลวงในจากนักศึกษาในคณะนั้นๆ เรียนหนักแค่ไหน สังคมเป็นอย่างไร รู้จริงแน่นอน</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🔄</span>
+                <h3>ข้อมูลอัปเดตและน่าเชื่อถือ</h3>
+                <p>ปรับปรุงเกณฑ์การคัดเลือกและคำนวณคะแนนตามระบบล่าสุดเสมอ</p>
             </div>
         </div>
+    </section>
+
+    <section id="dashboard" class="reveal">
+        <h2 class="section-title">ระบบประเมินโอกาสสอบติด</h2>
+        <div class="dashboard-container">
+            <div>
+                <form id="analyzerForm" onsubmit="analyzeScores(event)">
+                    <div class="form-group">
+                        <label for="faculty">เลือกคณะเป้าหมาย</label>
+                        <select id="faculty" class="form-control" required>
+                            <option value="" disabled selected>-- เลือกคณะ --</option>
+                            <option value="eng">วิศวกรรมศาสตร์</option>
+                            <option value="med">แพทยศาสตร์</option>
+                            <option value="comsci">วิทยาการคอมพิวเตอร์</option>
+                            <option value="arts">อักษรศาสตร์ / มนุษยศาสตร์</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="gpa">คะแนนเก็บ / GPAX (เต็ม 100 หรือแปลงเป็นเปอร์เซ็นต์)</label>
+                        <input type="number" id="gpa" class="form-control" min="0" max="100" placeholder="ตัวอย่าง: 85" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="examScore">คะแนนสอบจำลอง (เต็ม 100)</label>
+                        <input type="number" id="examScore" class="form-control" min="0" max="100" placeholder="ตัวอย่าง: 70" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">วิเคราะห์ผลลัพธ์</button>
+                </form>
+
+                <div id="resultCard" class="result-card">
+                    <h3 id="resultPercent" style="font-size: 24px; color: var(--primary); margin-bottom: 10px;"></h3>
+                    <ul id="suggestions" style="padding-left: 20px;"></ul>
+                </div>
+            </div>
+
+            <div class="chart-box">
+                <canvas id="ctxChart" width="300" height="300"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="reveal">
+        <h2 class="section-title">รีวิวจากรุ่นพี่ตัวจริง</h2>
+        <div class="review-grid">
+            <div class="review-card">
+                <h3>คณะวิศวกรรมศาสตร์</h3>
+                <div class="stars">⭐⭐⭐⭐★ (4/5)</div>
+                <p>"ปี 1 เรียนพื้นฐานหนักมาก ฟิสิกส์กับแคลคูลัสต้องแน่น ถ้าชอบคำนวณและแก้ปัญหาลุยเลยครับ สังคมเพื่อนช่วยเหลือกันดีมาก"</p>
+                <span class="career-tag">💼 วิศวกร, นักวิเคราะห์ระบบ</span>
+            </div>
+            <div class="review-card">
+                <h3>คณะวิทยาการคอมพิวเตอร์</h3>
+                <div class="stars">⭐⭐⭐⭐⭐ (5/5)</div>
+                <p>"เน้นเขียนโค้ดและลอจิกล้วนๆ ไม่จำเป็นต้องเก่งคอมมาก่อน แต่ต้องพร้อมเรียนรู้สิ่งใหม่ตลอดเวลา งานเยอะแต่จบไปคุ้มค่าแน่นอน"</p>
+                <span class="career-tag">💼 Software Engineer, Data Scientist</span>
+            </div>
+            <div class="review-card">
+                <h3>คณะอักษรศาสตร์</h3>
+                <div class="stars">⭐⭐⭐⭐★ (4/5)</div>
+                <p>"ไม่ได้เรียนแค่ภาษา แต่เรียนลึกไปถึงวัฒนธรรม วรรณกรรม และประวัติศาสตร์ อ่านหนังสือเยอะมาก ใครรักการอ่านและการวิเคราะห์จะฟินมาก"</p>
+                <span class="career-tag">💼 นักแปล, เจ้าหน้าที่วิเทศสัมพันธ์, Content Creator</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-bg" id="updates">
+        <section class="reveal">
+            <h2 class="section-title">สถิติระบบล่าสุด</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h2 class="counter" data-target="15400">0</h2>
+                    <p>จำนวนผู้ใช้งานทั้งหมด</p>
+                </div>
+                <div class="stat-item">
+                    <h2 class="counter" data-target="120">0</h2>
+                    <p>จำนวนคณะที่มีข้อมูล</p>
+                </div>
+                <div class="stat-item">
+                    <h2 class="counter" data-target="850">0</h2>
+                    <p>รีวิวจากรุ่นพี่ตัวจริง</p>
+                </div>
+            </div>
+        </section>
     </div>
-</section>
 
-<footer>
-    <p>© 2026 Healthy Life for Busy People | สุขภาพดีได้ แม้มีเวลาน้อย</p>
-</footer>
+    <section id="contact" class="reveal">
+        <h2 class="section-title">ติดต่อสอบถามเพิ่มเติม</h2>
+        <div class="contact-container">
+            <a href="mailto:contact@unitruth.com" class="contact-item">
+                <span>📧</span> contact@unitruth.com
+            </a>
+            <a href="tel:021234567" class="contact-item">
+                <span>📞</span> 02-123-4567
+            </a>
+            <a href="#" class="contact-item">
+                <span>🔵</span> Facebook: UniTruth Thailand
+            </a>
+            <a href="#" class="contact-item">
+                <span>📸</span> Instagram: @unitruth.th
+            </a>
+        </div>
+    </section>
 
-<script>
-window.addEventListener("load", () => {
-    const bars = document.querySelectorAll(".progress-bar");
+    <a href="#" id="backToTop">↑</a>
 
-    bars.forEach(bar => {
-        const width = bar.getAttribute("data-width");
-        setTimeout(() => {
-            bar.style.width = width + "%";
-        }, 300);
-    });
-});
-</script>
+    <footer>
+        <p>&copy; 2026 UniTruth - Real & Data-Driven Educational Guidance Platform. All rights reserved.</p>
+    </footer>
 
+    <script>
+        // --- Initialize Chart.js ---
+        const ctx = document.getElementById('ctxChart').getContext('2d');
+        let myChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['โอกาสสอบติด', 'คะแนนที่ยังขาด'],
+                datasets: [{
+                    data: [0, 100],
+                    backgroundColor: ['#1976D2', '#E3F2FD'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // --- Score Analysis Function ---
+        function analyzeScores(event) {
+            event.preventDefault();
+            
+            const faculty = document.getElementById('faculty').value;
+            const gpa = parseFloat(document.getElementById('gpa').value);
+            const examScore = parseFloat(document.getElementById('examScore').value);
+            
+            // สูตรคำนวณจำลองแบบถ่วงน้ำหนักตามข้อมูลดิบ
+            let baseChance = (gpa * 0.4) + (examScore * 0.6);
+            
+            // ปรับสมดุลตามความยากของคณะ
+            if(faculty === 'med') baseChance -= 15;
+            if(faculty === 'eng') baseChance -= 5;
+            
+            // ตบเปอร์เซ็นต์ให้อยู่ในช่วง 0 - 100
+            let finalChance = Math.min(Math.max(Math.round(baseChance), 5), 98);
+
+            // แสดงผลลัพธ์ Card
+            document.getElementById('resultCard').style.display = 'block';
+            document.getElementById('resultPercent').innerText = `โอกาสสอบติดของคุณ: ${finalChance}%`;
+            
+            // คำแนะนำแบบ Dynamic
+            const suggestionsEl = document.getElementById('suggestions');
+            suggestionsEl.innerHTML = '';
+            
+            let advice = [];
+            if(finalChance < 50) {
+                advice.push("ควรเร่งทำคะแนนสอบจำลองในพาร์ทวิชาหลักเพิ่มขึ้นอีกอย่างน้อย 20 คะแนน");
+                advice.push("ลองทบทวนบทเรียนที่ยังไม่แม่นยำเพิ่มเติม หรือพิจารณาเลือกคณะอันดับรองสำรองไว้");
+            } else if(finalChance >= 50 && finalChance < 75) {
+                advice.push("คะแนนของคุณอยู่ในเกณฑ์เบียดลุ้น! หากเพิ่มคะแนนวิชาคำนวณอีกนิดจะเซฟขึ้น");
+                advice.push("รักษามาตรฐานคะแนนเก็บ (GPAX) อย่าให้ตกในเทอมนี้");
+            } else {
+                advice.push("คะแนนอยู่ในเกณฑ์ดีเยี่ยมและมีความปลอดภัยสูง!");
+                advice.push("แนะนำให้ฝึกทำโจทย์เก่าเพื่อรักษาความนิ่งและลดความสะเพร่า");
+            }
+            
+            advice.forEach(text => {
+                let li = document.createElement('li');
+                li.innerText = text;
+                suggestionsEl.appendChild(li);
+            });
+
+            // อัปเดตกราฟแบบ Real-Time พร้อมแอนิเมชัน
+            myChart.data.datasets[0].data = [finalChance, 100 - finalChance];
+            myChart.update();
+        }
+
+        // --- Scroll Reveal Effect ---
+        window.addEventListener('scroll', revealElements);
+        function revealElements() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                    // ถ้าส่วนนี้เป็น สถิติ ให้เริ่มนับ Counter
+                    if(element.id === 'updates' || element.querySelector('#updates')) {
+                        startCounters();
+                    }
+                }
+            });
+        }
+
+        // --- Counter Animation ---
+        let countersStarted = false;
+        function startCounters() {
+            if (countersStarted) return;
+            countersStarted = true;
+            
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const speed = target / 50; // ความเร็วของแอนิเมชัน
+                    
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + speed);
+                        setTimeout(updateCount, 20);
+                    } else {
+                        counter.innerText = target.toLocaleString();
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        // --- Back to Top & Sticky Nav ---
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        // รันฟังก์ชัน Reveal ครั้งแรก เผื่อเปิดมาเจอเนื้อหาเลย
+        revealElements();
+    </script>
 </body>
 </html>
+
+```
