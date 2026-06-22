@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthy Life for Busy People</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --primary:#2196F3;
+    --secondary:#E3F2FD;
+    --white:#FFFFFF;
+    --dark:#333;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Sarabun', sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--white);
+    color:var(--dark);
+    line-height:1.6;
+}
+
+/* Navbar */
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:var(--primary);
+    padding:15px 0;
+    box-shadow:0 2px 10px rgba(0,0,0,0.15);
+}
+
+nav ul{
+    display:flex;
+    justify-content:center;
+    list-style:none;
+    gap:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#dff3ff;
+}
+
+/* Hero */
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:40px;
+    padding:60px 10%;
+    background:linear-gradient(135deg,#E3F2FD,#ffffff);
+}
+
+.hero img{
+    width:450px;
+    max-width:100%;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.hero-content h1{
+    font-size:3rem;
+    color:var(--primary);
+}
+
+.hero-content p{
+    font-size:1.3rem;
+    margin:15px 0 25px;
+}
+
+.btn{
+    background:var(--primary);
+    color:white;
+    text-decoration:none;
+    padding:12px 28px;
+    border-radius:30px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#1976D2;
+    transform:translateY(-3px);
+}
+
+/* Sections */
+section{
+    padding:80px 10%;
+}
+
+.section-title{
+    text-align:center;
+    color:var(--primary);
+    margin-bottom:40px;
+    font-size:2rem;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+/* About */
+.about-card{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+    background:var(--secondary);
+}
+
+/* Tips */
+.tips-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.tip{
+    text-align:center;
+}
+
+.tip span{
+    font-size:2.5rem;
+}
+
+/* Progress */
+.skill{
+    margin-bottom:25px;
+}
+
+.skill-header{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:8px;
+}
+
+.progress{
+    width:100%;
+    height:20px;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    width:0;
+    height:100%;
+    background:var(--primary);
+    border-radius:20px;
+    transition:2s ease;
+}
+
+/* Activities */
+.activities{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.activity{
+    text-align:center;
+    background:var(--secondary);
+}
+
+/* Contact */
+.contact-container{
+    display:flex;
+    justify-content:center;
+}
+
+.contact-card{
+    max-width:600px;
+    width:100%;
+    text-align:center;
+}
+
+.contact-card p{
+    margin:12px 0;
+}
+
+.socials a{
+    text-decoration:none;
+    color:var(--primary);
+    font-size:1.2rem;
+    margin:0 10px;
+    transition:0.3s;
+}
+
+.socials a:hover{
+    color:#1565C0;
+    transform:scale(1.1);
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    background:var(--primary);
+    color:white;
+    padding:20px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero-content h1{
+        font-size:2.2rem;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        gap:12px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <ul>
+        <li><a href="#home">หน้าแรก</a></li>
+        <li><a href="#about">ความสำคัญ</a></li>
+        <li><a href="#tips">เคล็ดลับ</a></li>
+        <li><a href="#progress">ติดตามสุขภาพ</a></li>
+        <li><a href="#activities">กิจกรรม</a></li>
+        <li><a href="#contact">ติดต่อ</a></li>
+    </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+    <img src="https://placehold.co/800x400" alt="Health Image">
+    <div class="hero-content">
+        <h1>Healthy Life for Busy People</h1>
+        <p>สุขภาพดีได้ แม้มีเวลาน้อย</p>
+        <a href="#tips" class="btn">เริ่มดูแลสุขภาพ</a>
+    </div>
+</section>
+
+<!-- Why Health Matters -->
+<section id="about">
+    <h2 class="section-title">💙 ความสำคัญของการดูแลสุขภาพ</h2>
+    <div class="card about-card">
+        <p>
+            แม้จะมีเวลาจำกัด แต่การดูแลสุขภาพเป็นสิ่งสำคัญที่ช่วยเพิ่มพลังในการทำงาน
+            ลดความเสี่ยงของโรคเรื้อรัง และทำให้มีคุณภาพชีวิตที่ดีขึ้น
+            เพียงปรับพฤติกรรมเล็กน้อยในแต่ละวัน ก็สามารถสร้างผลลัพธ์ที่ดีต่อสุขภาพในระยะยาวได้
+        </p>
+    </div>
+</section>
+
+<!-- Health Tips -->
+<section id="tips">
+    <h2 class="section-title">🌱 เคล็ดลับดูแลสุขภาพ</h2>
+
+    <div class="tips-grid">
+        <div class="card tip">
+            <span>💧</span>
+            <h3>ดื่มน้ำให้เพียงพอ</h3>
+            <p>อย่างน้อยวันละ 6-8 แก้ว</p>
+        </div>
+
+        <div class="card tip">
+            <span>🚶</span>
+            <h3>เดินระหว่างพักงาน</h3>
+            <p>ช่วยกระตุ้นการไหลเวียนเลือด</p>
+        </div>
+
+        <div class="card tip">
+            <span>😴</span>
+            <h3>นอนหลับให้เพียงพอ</h3>
+            <p>7-8 ชั่วโมงต่อวัน</p>
+        </div>
+
+        <div class="card tip">
+            <span>🥗</span>
+            <h3>เลือกอาหารที่มีประโยชน์</h3>
+            <p>เพิ่มผักและผลไม้ในมื้ออาหาร</p>
+        </div>
+
+        <div class="card tip">
+            <span>🤸</span>
+            <h3>ยืดเหยียดร่างกาย</h3>
+            <p>วันละ 5 นาที ลดอาการปวดเมื่อย</p>
+        </div>
+    </div>
+</section>
+
+<!-- Progress -->
+<section id="progress">
+    <h2 class="section-title">📊 ติดตามพฤติกรรมสุขภาพ</h2>
+
+    <div class="skill">
+        <div class="skill-header">
+            <span>การดื่มน้ำ</span>
+            <span>90%</span>
+        </div>
+        <div class="progress"><div class="progress-bar" data-width="90"></div></div>
+    </div>
+
+    <div class="skill">
+        <div class="skill-header">
+            <span>การนอนหลับ</span>
+            <span>85%</span>
+        </div>
+        <div class="progress"><div class="progress-bar" data-width="85"></div></div>
+    </div>
+
+    <div class="skill">
+        <div class="skill-header">
+            <span>การเดินต่อวัน</span>
+            <span>75%</span>
+        </div>
+        <div class="progress"><div class="progress-bar" data-width="75"></div></div>
+    </div>
+
+    <div class="skill">
+        <div class="skill-header">
+            <span>การรับประทานผักผลไม้</span>
+            <span>80%</span>
+        </div>
+        <div class="progress"><div class="progress-bar" data-width="80"></div></div>
+    </div>
+
+    <div class="skill">
+        <div class="skill-header">
+            <span>การพักสายตาจากหน้าจอ</span>
+            <span>70%</span>
+        </div>
+        <div class="progress"><div class="progress-bar" data-width="70"></div></div>
+    </div>
+</section>
+
+<!-- Activities -->
+<section id="activities">
+    <h2 class="section-title">⏱ กิจกรรมง่าย ๆ ในแต่ละวัน</h2>
+
+    <div class="activities">
+        <div class="card activity">
+            <h3>🚶 เดินเร็ว</h3>
+            <p>5 นาที</p>
+        </div>
+
+        <div class="card activity">
+            <h3>🤸 ยืดกล้ามเนื้อ</h3>
+            <p>3 นาที</p>
+        </div>
+
+        <div class="card activity">
+            <h3>🫁 ฝึกหายใจลึก</h3>
+            <p>2 นาที</p>
+        </div>
+
+        <div class="card activity">
+            <h3>💪 บริหารคอและไหล่</h3>
+            <p>5 นาที</p>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <h2 class="section-title">📞 ติดต่อเรา</h2>
+
+    <div class="contact-container">
+        <div class="card contact-card">
+            <p>📧 Email: healthylife@email.com</p>
+            <p>📱 โทร: 081-234-5678</p>
+
+            <div class="socials">
+                <a href="#">📘 Facebook</a>
+                <a href="#">📷 Instagram</a>
+                <a href="#">💚 Line</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Healthy Life for Busy People | สุขภาพดีได้ แม้มีเวลาน้อย</p>
+</footer>
+
+<script>
+window.addEventListener("load", () => {
+    const bars = document.querySelectorAll(".progress-bar");
+
+    bars.forEach(bar => {
+        const width = bar.getAttribute("data-width");
+        setTimeout(() => {
+            bar.style.width = width + "%";
+        }, 300);
+    });
+});
+</script>
+
+</body>
+</html>
